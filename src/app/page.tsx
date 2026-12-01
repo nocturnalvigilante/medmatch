@@ -204,7 +204,7 @@ export default function Home() {
     startFresh();
     setBrand(m.name);
     setSalts(m.salts.map((s) => ({ name: s.name, mg: s.mg, strength: s.strength, form: m.form === "any" ? "oral" : m.form })));
-    setAiNote("From a list of 209,000 Indian medicines. Check it matches the back of your strip.");
+    setAiNote("");
     setSource("dataset");
     if (!m.complete) {
       setUnsure(true);
