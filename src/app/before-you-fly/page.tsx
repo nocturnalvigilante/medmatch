@@ -28,7 +28,7 @@ export default function BeforeYouFly() {
 
       <PackingChecklist items={ITEMS} />
 
-      <section className="mt-8 rounded-2xl bg-gradient-to-br from-teal-600 to-emerald-800 p-6 text-white">
+      <section className="mt-8 rounded-2xl print:hidden bg-gradient-to-br from-teal-600 to-emerald-800 p-6 text-white">
         <h2 className="text-xl font-semibold">Find the US names for everything you&apos;re packing</h2>
         <p className="mt-1 text-teal-50/90">Add each medicine to your cabinet, then show the list to a US pharmacist when you need a refill.</p>
         <Link href="/" className="mt-4 inline-flex rounded-xl bg-white px-4 py-2.5 font-medium text-teal-900 hover:bg-teal-50">Start with your first medicine</Link>

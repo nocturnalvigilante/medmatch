@@ -33,7 +33,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <header className="mx-auto flex max-w-5xl items-center justify-between px-4 pt-4 text-sm">
+        <header className="print:hidden mx-auto flex max-w-5xl items-center justify-between px-4 pt-4 text-sm">
           {/* Logo, not a page heading: the page's own heading carries what to do. */}
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- full load on purpose: resets the step-by-step state */}
           <a href="/" className="flex items-center gap-2 font-semibold tracking-tight text-zinc-900 dark:text-zinc-100" aria-label="MedMatch home">
@@ -56,7 +56,7 @@ export default function RootLayout({
           </nav>
         </header>
         {children}
-        <footer className="mx-auto max-w-5xl border-t border-zinc-200 px-4 py-8 text-sm text-zinc-500 dark:border-zinc-800">
+        <footer className="print:hidden mx-auto max-w-5xl border-t border-zinc-200 px-4 py-8 text-sm text-zinc-500 dark:border-zinc-800">
           <nav className="flex flex-wrap gap-x-5 gap-y-2">
             <Link href="/medicines" className="hover:text-zinc-900 dark:hover:text-zinc-200">Indian medicines A–Z</Link>
             <Link href="/before-you-fly" className="hover:text-zinc-900 dark:hover:text-zinc-200">Before you fly</Link>
