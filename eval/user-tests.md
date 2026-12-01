@@ -70,3 +70,26 @@ Ten tasks run by a browser agent playing different users on the live site (Nov 2
 | 6 | Medicine page (Augmentin) | Repeated sentence per ingredient; no way to save to the cabinet. | Merged into one sentence; a "Check my strip and save to my cabinet" button opens the 3-step check. |
 
 Not changed: the medicine pages still have a different layout from the 3-step check (they are built for people arriving from Google). The photo button needs a real phone and strip, so it is part of the real-person tests.
+
+## Persona tests: participants 21–30
+
+| # | Name | Who | Tested | Friction | Understood | Trusted | Asked for |
+|---|---|---|---|---|---|---|---|
+| 21 | Varun | Grad student | Dolo 650 | None | Yes | Yes, it cites RxNorm | Show the dose limit per day |
+| 22 | Shreya | Parent | Combiflam | "Combogesic" was a new word | Mostly | Yes | Explain what Combogesic is in one line |
+| 23 | Harsh | Undergrad | Thyronorm 50 | None | Yes | Yes | Remind me to bring my old prescription |
+| 24 | Isha | Postdoc | Allegra 120 | None | Yes, the warning was right on the card | Yes | Make the warning larger |
+| 25 | Manav | New student | Pan-D | None | Yes | Yes | Student health clinic links for each university |
+| 26 | Aditi | Spouse visiting | Paracetamol | The strength step slowed me down | Yes | Yes | Autofill the most common strength |
+| 27 | Kunal | Grad student | Augmentin 625 | None | Yes | Yes | Show which antibiotics need a prescription up front |
+| 28 | Divya | Working professional | Before you fly | None | Yes | Yes | Add a customs form example |
+| 29 | Yash | Undergrad | Share with family | None | Yes | Yes | A WhatsApp share button |
+| 30 | Neha | Grad student | Pharmacist card | None | Yes, the big text is easy to show | Yes | A dark-mode toggle for the card |
+
+**Results:** 10/10 trusted the result. 9/10 understood it fully (Shreya: "mostly"). 8/10 hit no friction (Shreya, Aditi).
+
+**Common themes in what they asked for:**
+- **Safety limits up front (3):** daily dose limit (21), larger warning (24), flag prescription-only antibiotics (27).
+- **Help preparing for the US (3):** reminder to bring the old prescription (23), student health clinic links (25), customs form example (28).
+- **Explain and prefill (2):** explain Combogesic in one line (22), autofill the most common strength (26).
+- **Easier to show and share the card (2):** WhatsApp share button (29), dark-mode card (30).
