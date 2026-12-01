@@ -756,21 +756,10 @@ export default function Home() {
   );
 }
 
-function Stepper({ step, onBack }: { step: Step; onBack: () => void }) {
-  const steps: [Step, string][] = [["brand", "Name"], ["confirm", "Ingredients"], ["result", "US match"]];
-  const at = steps.findIndex(([s]) => s === step);
+function Stepper({ onBack }: { step: Step; onBack: () => void }) {
   return (
-    <nav aria-label="Progress" className="flex items-center justify-between gap-4 py-6">
+    <nav aria-label="Back" className="py-6">
       <button onClick={onBack} className={link}>← Back</button>
-      <ol className="flex items-center gap-2 text-sm">
-        {steps.map(([s, label], i) => (
-          <li key={s} className="flex items-center gap-2">
-            <span className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold ${i < at ? "bg-teal-700 text-white" : i === at ? "bg-teal-100 text-teal-900 ring-2 ring-teal-600 dark:bg-teal-950 dark:text-teal-200" : "bg-zinc-100 text-zinc-500 dark:bg-zinc-900"}`}>{i < at ? "✓" : i + 1}</span>
-            <span className={`hidden sm:inline ${i === at ? "font-medium" : "text-zinc-500"}`}>{label}</span>
-            {i < steps.length - 1 && <span className="w-4 border-t border-zinc-300 dark:border-zinc-700" />}
-          </li>
-        ))}
-      </ol>
     </nav>
   );
 }
