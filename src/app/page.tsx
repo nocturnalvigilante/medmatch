@@ -528,8 +528,9 @@ export default function Home() {
               })}
             </div>
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
-              <Link href="/before-you-fly" className="rounded-2xl bg-zinc-50 p-4 transition hover:bg-zinc-100 dark:bg-zinc-900/50 dark:hover:bg-zinc-900">
-                <p className="font-medium">Packing for the US?</p>
+              <Link href="/before-you-fly" className="group rounded-2xl border border-teal-500/60 bg-teal-50 p-4 transition hover:border-teal-500 hover:bg-teal-100 dark:bg-teal-950/40 dark:hover:bg-teal-950/70">
+                <p className="text-xs font-semibold uppercase tracking-wide text-teal-700 dark:text-teal-300">✈ Before you fly</p>
+                <p className="mt-1 font-medium">Packing for the US? <span aria-hidden className="text-teal-600 transition group-hover:translate-x-0.5 dark:text-teal-300">→</span></p>
                 <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">8 things to check before you bring medicines from India.</p>
               </Link>
               <Link href="/accuracy" className="rounded-2xl bg-zinc-50 p-4 transition hover:bg-zinc-100 dark:bg-zinc-900/50 dark:hover:bg-zinc-900">
