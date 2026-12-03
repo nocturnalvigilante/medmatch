@@ -29,6 +29,17 @@ export function MedicineActions({ brand, askFor, lines, shareUrl, warnings = [],
     window.open(`https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`, "_blank", "noopener");
   }
 
+  function download() {
+    setOpen(true);
+    document.body.classList.add("print-card");
+    const done = () => {
+      document.body.classList.remove("print-card");
+      window.removeEventListener("afterprint", done);
+    };
+    window.addEventListener("afterprint", done);
+    setTimeout(() => window.print(), 150); // let the card render first; "Save as PDF" in the print window downloads it
+  }
+
   async function copy() {
     try {
       await navigator.clipboard.writeText(`${brand} → ${askFor}\n${shareUrl ?? window.location.href}`);
@@ -49,12 +60,16 @@ export function MedicineActions({ brand, askFor, lines, shareUrl, warnings = [],
           <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v14" /></svg>
           Share with family
         </button>
+        <button onClick={download} className={`${btn} border border-zinc-300 hover:bg-white dark:border-zinc-700 dark:hover:bg-zinc-900`}>
+          <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg>
+          Download (PDF)
+        </button>
         <button onClick={copy} className={`${btn} border border-zinc-300 hover:bg-white dark:border-zinc-700 dark:hover:bg-zinc-900`}>{copied ? "✓ Copied" : "Copy"}</button>
         {checkHref && <a href={checkHref} className={`${btn} border border-zinc-300 hover:bg-white dark:border-zinc-700 dark:hover:bg-zinc-900`}>Check my strip and save to my cabinet</a>}
       </div>
 
       {open && (
-        <div role="dialog" aria-modal="true" aria-label="Card for the pharmacist" className="fixed inset-0 z-50 flex flex-col overflow-auto bg-white p-6 text-zinc-950 sm:p-10">
+        <div role="dialog" aria-modal="true" aria-label="Card for the pharmacist" data-print-card className="fixed inset-0 z-50 flex flex-col overflow-auto bg-white p-6 text-zinc-950 sm:p-10">
           <div className="mx-auto w-full max-w-2xl flex-1">
             <div className="flex items-center justify-between print:hidden">
               <p className="text-sm font-medium uppercase tracking-wider text-teal-800">For the pharmacist</p>
@@ -84,7 +99,7 @@ export function MedicineActions({ brand, askFor, lines, shareUrl, warnings = [],
             <p className="mt-10 text-xs text-zinc-400">From MedMatch, using NIH RxNorm and FDA listings. Not medical advice.</p>
           </div>
           <div className="mx-auto mt-6 flex w-full max-w-2xl gap-2 print:hidden">
-            <button onClick={() => window.print()} className="rounded-xl border border-zinc-300 px-4 py-2.5 font-medium">Print</button>
+            <button onClick={download} className="rounded-xl border border-zinc-300 px-4 py-2.5 font-medium">Download / print</button>
             <button onClick={() => setOpen(false)} className="rounded-xl bg-zinc-900 px-4 py-2.5 font-medium text-white">Done</button>
           </div>
         </div>

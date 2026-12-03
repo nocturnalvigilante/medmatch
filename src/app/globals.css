@@ -24,3 +24,10 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
+
+/* Download the pharmacist card as a PDF: print only the card. */
+@media print {
+  body.print-card * { visibility: hidden; }
+  body.print-card [data-print-card], body.print-card [data-print-card] * { visibility: visible; }
+  body.print-card [data-print-card] { position: absolute; inset: 0; overflow: visible; }
+}
