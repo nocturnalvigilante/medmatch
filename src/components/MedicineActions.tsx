@@ -1,12 +1,11 @@
 "use client";
-// Pharmacist card (full screen, big type, to show at the counter or print) and share (WhatsApp / native share).
+// Pharmacist card (full screen, big type, to show at the counter) and export as PDF.
 import { useEffect, useState } from "react";
 
 export type CardLine = { india: string; us: string; status: string; note?: string };
 
-export function MedicineActions({ brand, askFor, lines, shareUrl, warnings = [], checkHref }: { brand: string; askFor: string; lines: CardLine[]; shareUrl?: string; warnings?: string[]; checkHref?: string }) {
+export function MedicineActions({ brand, askFor, lines, warnings = [], checkHref }: { brand: string; askFor: string; lines: CardLine[]; shareUrl?: string; warnings?: string[]; checkHref?: string }) {
   const [open, setOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (!open) return;
@@ -14,20 +13,6 @@ export function MedicineActions({ brand, askFor, lines, shareUrl, warnings = [],
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
-
-  async function share() {
-    const url = shareUrl ?? window.location.href;
-    const text = `${brand} from India → in the US: ${askFor}`;
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: `${brand} in the USA`, text, url });
-        return;
-      } catch {
-        return; // user cancelled
-      }
-    }
-    window.open(`https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`, "_blank", "noopener");
-  }
 
   function download() {
     setOpen(true);
@@ -40,14 +25,6 @@ export function MedicineActions({ brand, askFor, lines, shareUrl, warnings = [],
     setTimeout(() => window.print(), 150); // let the card render first; "Save as PDF" in the print window downloads it
   }
 
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(`${brand} → ${askFor}\n${shareUrl ?? window.location.href}`);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    } catch {}
-  }
-
   const btn = "inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition";
   return (
     <>
@@ -56,15 +33,10 @@ export function MedicineActions({ brand, askFor, lines, shareUrl, warnings = [],
           <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 9h10M7 13h6" /></svg>
           Show to pharmacist
         </button>
-        <button onClick={share} className={`${btn} border border-zinc-300 hover:bg-white dark:border-zinc-700 dark:hover:bg-zinc-900`}>
-          <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v14" /></svg>
-          Share with family
-        </button>
         <button onClick={download} className={`${btn} border border-zinc-300 hover:bg-white dark:border-zinc-700 dark:hover:bg-zinc-900`}>
           <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg>
-          Download (PDF)
+          Export (PDF)
         </button>
-        <button onClick={copy} className={`${btn} border border-zinc-300 hover:bg-white dark:border-zinc-700 dark:hover:bg-zinc-900`}>{copied ? "✓ Copied" : "Copy"}</button>
         {checkHref && <a href={checkHref} className={`${btn} border border-zinc-300 hover:bg-white dark:border-zinc-700 dark:hover:bg-zinc-900`}>Check my strip and save to my cabinet</a>}
       </div>
 
